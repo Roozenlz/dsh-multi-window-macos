@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Multi-window (macOS)",
+    "description": "Open any conversation in its own native macOS window so you can watch several sessions at once. Adds an \"Open in new window\" action to each session's context menu."
+  }
+}

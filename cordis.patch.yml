@@ -1,0 +1,4 @@
+- insert:
+    - id: multi-window-macos
+      name: '@local/dsh-multi-window-macos'
+      config: {}
