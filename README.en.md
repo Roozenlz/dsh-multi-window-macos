@@ -6,7 +6,7 @@
 
 [![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)](./LICENSE)
 
-A **macOS port** of [dsh-multi-window](https://github.com/JohnshyCY/dsh-multi-window) (the Windows original). It targets the macOS desktop client only and has **no Windows support** — on Windows use the original.
+This plugin targets the **macOS desktop client** of DSH.
 
 ---
 
@@ -34,15 +34,13 @@ After installing, right-click any Session → **Open in new window**.
 
 ## Window behavior
 
-- **Hidden title bar**: the same macOS `hiddenInset` style as the main DSH window — no text title, with the traffic lights floating in the top-left of the content area.
+- **Hidden title bar**: the `hiddenInset` style — no text title, with the traffic lights floating in the top-left of the content area.
 - **Drag and zoom**: the top strip and the Session header are draggable; double-clicking empty space there toggles between the standard size and filling the screen (macOS native *zoom*, **not** fullscreen). Interactive controls in the sidebar top are excluded from the drag region, so clicks still work.
 - **Traffic-light clearance**: the sidebar reserves 32px at the top so the logo is never hidden under the traffic lights.
 
-## How it differs from the Windows original
+## How it works
 
-The original **hard-links** the Electron executable and DLLs into a temp directory and rewrites `resources\app\main.js` — a scheme tied to Windows' layout and signing model.
-
-On macOS, DSH is a Developer ID + hardened-runtime `.app` bundle; launching its executable from a new path trips a code-signing check and crashes, so hard-linking does not work. This port therefore:
+On macOS, DSH is a Developer ID + hardened-runtime `.app` bundle; launching its executable from a new path trips a code-signing check and crashes, so the installed executable cannot be reused directly. This plugin therefore:
 
 1. On the **first** window, `rsync` a full copy of the `.app` bundle (~750 MB) into the temp directory;
 2. Remove the original `app.asar` and drop in a minimal custom Electron main process (`Resources/app/main.js`) plus a minimal preload that only exposes a zoom helper;
@@ -62,7 +60,7 @@ The authenticated URL is obtained from DSH 0.3's `webserver/entry-url` event; th
 - **The first window is slow**: it copies ~750 MB of Electron framework and re-signs it (a few seconds). Later windows open instantly.
 - **Each window is a full frontend cold start**, which triggers DSH's frontend load and some third-party plugins' settings computation. If `experimental-inspector` is installed you may see `Main thread stall` diagnostics — that is DSH's own performance monitor recording the cold-start spike, it does not affect function; raise that plugin's `stallThresholdMs` (default 200 ms) to reduce the noise.
 - **Tokens are regenerated when DSH restarts**, so already-open windows must be reopened.
-- **macOS only**; on Windows use the [original](https://github.com/JohnshyCY/dsh-multi-window).
+- **macOS only**.
 
 ## Uninstall
 

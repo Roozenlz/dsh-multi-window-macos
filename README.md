@@ -6,7 +6,7 @@
 
 [![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)](./LICENSE)
 
-本插件是 [dsh-multi-window](https://github.com/JohnshyCY/dsh-multi-window)（Windows 原版）的 **macOS 移植版**，只面向 macOS 桌面客户端，未做 Windows 适配。Windows 请继续使用原版。
+本插件面向 DSH 的 **macOS 桌面客户端**。
 
 ---
 
@@ -34,15 +34,13 @@ DSH 桌面外壳默认只管理一个主窗口。本插件在会话右键菜单�
 
 ## 窗口行为
 
-- **隐藏式标题栏**：采用与原版 DSH 一致的 macOS `hiddenInset` 风格——无文字标题，红绿灯（关闭/最小化/缩放）浮在内容区左上角。
+- **隐藏式标题栏**：采用 `hiddenInset` 风格——无文字标题，红绿灯（关闭/最小化/缩放）浮在内容区左上角。
 - **拖动与缩放**：顶部与会话标题栏是可拖拽区域，可拖动窗口；双击顶部空白处可在标准尺寸与「填满屏幕」之间切换（macOS 原生 zoom，**非**全屏）。侧栏顶部的交互控件被排除在拖拽区之外，点击不受影响。
 - **红绿灯留白**：侧栏顶部预留 32px，避免 logo 被红绿灯遮挡。
 
-## 与 Windows 原版的实现差异
+## 实现原理
 
-原版把 Electron 可执行文件与 DLL **硬链接**到临时目录并改写 `resources\app\main.js`——这套依赖 Windows 的目录结构与签名模型。
-
-macOS 的 DSH 是 Developer ID + hardened runtime 的 `.app` bundle，从新路径启动其可执行文件会触发代码签名校验而崩溃，硬链接方案不可行。因此本插件改为：
+macOS 的 DSH 是 Developer ID + hardened runtime 的 `.app` bundle，从新路径启动其可执行文件会触发代码签名校验而崩溃，因此不能直接复用安装路径下的可执行文件。本插件改为：
 
 1. **首次开窗时**用 `rsync` 完整复制整个 `.app` bundle 到临时目录（约 750 MB）；
 2. 删除原 `app.asar`，替换为极简的自定义 Electron 主进程（`Resources/app/main.js`）与一个仅暴露 zoom 助手的最小 preload；
@@ -62,7 +60,7 @@ macOS 的 DSH 是 Developer ID + hardened runtime 的 `.app` bundle，从新路�
 - **首次开窗较慢**：需要一次性复制约 750 MB 的 Electron 框架并重签名（数秒），后续窗口秒开。
 - **每个窗口是一次完整的前端冷启动**：会触发 DSH 前端加载与部分第三方插件的 settings 计算。若你的 DSH 装了 `experimental-inspector`，可能看到 `Main thread stall` 这类诊断日志——那是 DSH 自带的性能监控在记录冷启动尖峰，不影响功能；可将该插件的 `stallThresholdMs` 调高（默认 200ms）以减少提示。
 - **令牌随 DSH 重启而变**：DSH 重启后，已打开的窗口需要重新打开。
-- **仅支持 macOS**；Windows 请使用 [原版](https://github.com/JohnshyCY/dsh-multi-window)。
+- **仅支持 macOS**。
 
 ## 卸载
 
