@@ -70,14 +70,14 @@ macOS 的 DSH 是 Developer ID + hardened runtime 的 `.app` bundle，从新路�
 
 发布新版本由 GitHub Actions 自动完成（`.github/workflows/publish.yml`），在 **发布 GitHub Release** 时触发，自动 `npm publish` 到 npm 官方仓库。
 
+采用 **Trusted Publishing（OIDC）**：无需在仓库里存放任何 npm 令牌——GitHub Actions 通过 OIDC 向 npm 换取短期凭据，并自动附带 provenance 证明。这需要 npm 侧为该包配置信任发布者（Repository 为 `Roozenlz/dsh-multi-window-macos`，Workflow 为 `publish.yml`）。
+
 发布步骤：
 
 1. 修改 `package.json` 的 `version`（如 `1.0.1`）。
 2. 提交并推送到 `main`。
 3. 在 GitHub 上创建对应的 **Release**，标签为 `v<version>`（如 `v1.0.1`）。
-4. 工作流会校验标签与 `package.json` 版本一致，然后发布到 npm。
-
-工作流使用仓库 Secret `NPM_TOKEN`（npm 发布令牌）鉴权。
+4. 工作流校验标签与 `package.json` 版本一致后，通过 OIDC 发布到 npm。
 
 ## 许可
 

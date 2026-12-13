@@ -70,14 +70,14 @@ Remove the plugin in DSH **Settings → Plugins**, or delete its local-directory
 
 New versions are published automatically to the official npm registry by GitHub Actions (`.github/workflows/publish.yml`), triggered when a **GitHub Release** is published.
 
+It uses **Trusted Publishing (OIDC)**: no npm token is stored in the repository — GitHub Actions exchanges an OIDC token with npm for short-lived credentials and attaches provenance automatically. This requires a Trusted Publisher to be configured on npm for this package (Repository `Roozenlz/dsh-multi-window-macos`, Workflow `publish.yml`).
+
 To release:
 
 1. Bump `version` in `package.json` (e.g. `1.0.1`).
 2. Commit and push to `main`.
 3. Create a GitHub **Release** with tag `v<version>` (e.g. `v1.0.1`).
-4. The workflow checks the tag matches `package.json`, then publishes to npm.
-
-The workflow authenticates with the repository secret `NPM_TOKEN` (an npm publish token).
+4. After verifying the tag matches `package.json`, the workflow publishes to npm via OIDC.
 
 ## License
 
