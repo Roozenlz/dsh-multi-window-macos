@@ -28,7 +28,7 @@ DSH 桌面外壳默认只管理一个主窗口。本插件在会话右键菜单�
 
 ## 安装
 
-在 DSH **设置 → 插件 → 添加本地目录**，选择本文件夹，然后重启 DSH 桌面应用。
+从 npm 安装（包名 `dsh-multi-window-macos`），或在 DSH **设置 → 插件 → 添加本地目录** 选择本文件夹；然后重启 DSH 桌面应用。
 
 安装后，右键任意会话 →「在独立窗口中打开」。
 
@@ -65,6 +65,19 @@ macOS 的 DSH 是 Developer ID + hardened runtime 的 `.app` bundle，从新路�
 ## 卸载
 
 在 DSH **设置 → 插件** 中移除本插件，或删除 profile 中对应的本地目录依赖。临时运行时与各会话 profile 位于系统临时目录下的 `dsh-multi-window-macos-runtime` 与 `dsh-multi-window-macos-profiles`，可手动删除。
+
+## 发布（维护者）
+
+发布新版本由 GitHub Actions 自动完成（`.github/workflows/publish.yml`），在 **发布 GitHub Release** 时触发，自动 `npm publish` 到 npm 官方仓库。
+
+发布步骤：
+
+1. 修改 `package.json` 的 `version`（如 `1.0.1`）。
+2. 提交并推送到 `main`。
+3. 在 GitHub 上创建对应的 **Release**，标签为 `v<version>`（如 `v1.0.1`）。
+4. 工作流会校验标签与 `package.json` 版本一致，然后发布到 npm。
+
+工作流使用仓库 Secret `NPM_TOKEN`（npm 发布令牌）鉴权。
 
 ## 许可
 

@@ -1,10 +1,28 @@
 {
-  "name": "@local/dsh-multi-window-macos",
+  "name": "dsh-multi-window-macos",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "license": "MIT",
   "description": "Open any DSH conversation in its own native macOS window.",
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "macos",
+    "window",
+    "multi-window",
+    "session"
+  ],
+  "author": "roozen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Roozenlz/dsh-multi-window-macos.git"
+  },
+  "homepage": "https://github.com/Roozenlz/dsh-multi-window-macos#readme",
+  "bugs": {
+    "url": "https://github.com/Roozenlz/dsh-multi-window-macos/issues"
+  },
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
@@ -26,6 +44,10 @@
   ],
   "engines": {
     "dsh": "^0.3.0-rc.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "dsh": {
     "bundle": {

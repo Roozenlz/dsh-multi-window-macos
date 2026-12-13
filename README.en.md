@@ -28,7 +28,7 @@ The DSH desktop shell manages a single main window by default. This plugin adds 
 
 ## Install
 
-In DSH go to **Settings → Plugins → Add local directory**, pick this folder, then **restart the DSH desktop app**.
+Install from npm (package name `dsh-multi-window-macos`), or in DSH go to **Settings → Plugins → Add local directory** and pick this folder; then **restart the DSH desktop app**.
 
 After installing, right-click any Session → **Open in new window**.
 
@@ -65,6 +65,19 @@ The authenticated URL is obtained from DSH 0.3's `webserver/entry-url` event; th
 ## Uninstall
 
 Remove the plugin in DSH **Settings → Plugins**, or delete its local-directory dependency from the profile. The temp runtime and per-Session profiles live under the system temp dir as `dsh-multi-window-macos-runtime` and `dsh-multi-window-macos-profiles`, and can be deleted manually.
+
+## Releasing (maintainers)
+
+New versions are published automatically to the official npm registry by GitHub Actions (`.github/workflows/publish.yml`), triggered when a **GitHub Release** is published.
+
+To release:
+
+1. Bump `version` in `package.json` (e.g. `1.0.1`).
+2. Commit and push to `main`.
+3. Create a GitHub **Release** with tag `v<version>` (e.g. `v1.0.1`).
+4. The workflow checks the tag matches `package.json`, then publishes to npm.
+
+The workflow authenticates with the repository secret `NPM_TOKEN` (an npm publish token).
 
 ## License
 
